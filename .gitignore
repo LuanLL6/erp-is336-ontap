@@ -1,0 +1,14 @@
+# Bỏ qua tài liệu gốc nặng (~613 MB), chỉ giữ tóm tắt khóa học & script tự viết
+raw/*
+!raw/00_MOODLE_IS336_R12/
+raw/00_MOODLE_IS336_R12/*
+!raw/00_MOODLE_IS336_R12/MOODLE_COURSE_SUMMARY.md
+!raw/expand_questions.py
+!raw/build_print_pdfs.py
+
+# OS / Python / Temp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp

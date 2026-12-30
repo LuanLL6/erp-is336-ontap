@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP (IS336.R12 – UIT) | Web Quiz & Tự Luận AI 10/10</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">IS336</div>
+      <div>
+        <h1>ERP Master Quiz — UIT</h1>
+        <p class="subtitle">GV: Văn Đức Sơn Hà • 35 câu Trắc nghiệm (7đ) + Tự luận & Case Study AI (3đ) • 75 phút</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnNavEssays" class="btn btn-secondary">📖 Tự luận & AI (<span id="topEssayCount">0</span>)</button>
+      <button id="btnHome" class="btn btn-ghost hidden">← Trang chủ</button>
+      <button id="btnTheme" class="btn btn-ghost" title="Đổi giao diện Sáng/Tối">☀️ Sáng</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- DASHBOARD VIEW -->
+    <section id="viewDashboard">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <span class="pill pill-accent">Đồng bộ Moodle IS336.R12 & Google Drive • 2026-12-30</span>
+          <h2>Luyện thi nước rút đạt 10/10</h2>
+          <p class="muted">
+            Ngân hàng <strong id="heroTotalText">0</strong> câu đã lọc trùng & kiểm định, gồm <strong>Đề thi thật UIT</strong>, <strong>Trọng tâm Đề cương & AI/Odoo 20/BPMN 3 cổng</strong>, cùng tab <strong>Flashcard 20 câu Tự luận + 6 Đề dự đoán AI</strong>.
+          </p>
+          <div class="cta-row">
+            <button id="btnStartMock35" class="btn btn-primary btn-lg">
+              ⏱ Thi thử chuẩn UIT (35 câu – 75 phút)
+            </button>
+            <button id="btnStartPastExam" class="btn btn-accent btn-lg">
+              🏛️ Đề thi thật UIT (<span id="pastExamCountBadge">0</span>)
+            </button>
+            <button id="btnStartCurated" class="btn btn-secondary btn-lg">
+              ⭐ Trọng tâm Đề cương, AI & Odoo (<span id="curatedCountBadge">0</span>)
+            </button>
+            <button id="btnStartMistakes" class="btn btn-danger btn-lg">
+              🎯 Sổ tay câu sai (<span id="mistakeCountBadge">0</span>)
+            </button>
+            <button id="btnOpenEssaysHero" class="btn btn-outline btn-lg">
+              📖 Ôn Tự luận & Dự đoán câu cuối AI (<span id="essayMasteredBadge">0/0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="card stats-card">
+          <h3>Tiến độ của bạn</h3>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="statTotalBank">0</div>
+              <div class="stat-label">Tổng câu hỏi</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num text-success" id="statAccuracy">0%</div>
+              <div class="stat-label">Độ chính xác</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num text-accent" id="statAnswered">0</div>
+              <div class="stat-label">Lượt đã làm</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num text-danger" id="statMistakes">0</div>
+              <div class="stat-label">Câu cần ôn lại</div>
+            </div>
+          </div>
+          <div class="stats-footer">
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkShuffleOptions" checked />
+              <span>Đảo vị trí đáp án A/B/C/D (chống học vẹt)</span>
+            </label>
+            <button id="btnResetStats" class="btn btn-xs btn-ghost">Đặt lại thống kê</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-head">
+          <h3>Luyện theo 5 Mảng Đề Cương (Học mảng nào — Diệt sạch mảng đó)</h3>
+          <span class="muted small">Hiện đáp án & giải thích tức thì sau mỗi câu</span>
+        </div>
+        <div id="topicCardsGrid" class="topic-grid"></div>
+      </section>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-header card">
+        <div class="quiz-meta">
+          <span id="quizModeBadge" class="pill pill-accent">Luyện tập</span>
+          <span id="quizProgressText" class="progress-text">Câu 1 / 35</span>
+        </div>
+        <div class="quiz-controls">
+          <div id="quizTimer" class="timer hidden">75:00</div>
+          <button id="btnSubmitExam" class="btn btn-primary">Nộp bài & Chấm điểm</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card question-card">
+          <div class="question-tags">
+            <span id="qTopicTag" class="tag">Mảng 1</span>
+            <span id="qSourceTag" class="tag tag-soft">Ngân hàng UIT</span>
+            <span id="qRefTag" class="tag tag-warn hidden"></span>
+            <span id="qIdTag" class="tag tag-soft">#1</span>
+          </div>
+          <h2 id="qText" class="question-text">Đang tải câu hỏi...</h2>
+          <div id="optionsList" class="options-list"></div>
+          <div id="instantFeedback" class="feedback hidden"></div>
+          <div class="question-nav-buttons">
+            <button id="btnPrev" class="btn btn-ghost">← Câu trước</button>
+            <button id="btnNext" class="btn btn-primary">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <aside class="card navigator-card">
+          <div class="nav-head">
+            <h4>Danh sách câu hỏi</h4>
+            <span id="navSummary" class="muted small">Đã chọn: 0/35</span>
+          </div>
+          <div id="questionGrid" class="q-grid"></div>
+          <div class="nav-legend">
+            <span><i class="dot dot-current"></i> Đang xem</span>
+            <span><i class="dot dot-answered"></i> Đã chọn</span>
+            <span><i class="dot dot-correct"></i> Đúng</span>
+            <span><i class="dot dot-wrong"></i> Sai</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="viewResult" class="hidden">
+      <div class="card result-hero">
+        <span class="pill pill-accent" id="resModeLabel">Kết quả bài làm</span>
+        <div class="score-row">
+          <div class="score-big">
+            <span id="resScore10">0.0</span><small>/10</small>
+          </div>
+          <div class="score-details">
+            <p><strong>Quy đổi thang phần Trắc nghiệm (7đ):</strong> <span id="resScore7" class="text-accent">0.0 / 7.0</span></p>
+            <p><strong>Số câu đúng:</strong> <span id="resCorrectCount" class="text-success">0</span> / <span id="resTotalCount">35</span></p>
+            <p><strong>Thời gian làm bài:</strong> <span id="resTimeUsed">00:00</span></p>
+            <p id="resVerdict" class="verdict"></p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button id="btnRetryMistakesFromResult" class="btn btn-danger">🎯 Ôn ngay các câu vừa sai</button>
+          <button id="btnBackDashboard" class="btn btn-primary">← Quay về Trang chủ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chi tiết bài làm (Lọc xem câu sai để bịt lỗ hổng)</h3>
+        <div class="filter-bar">
+          <button class="btn btn-xs btn-secondary active" data-review-filter="wrong">Chỉ xem câu sai</button>
+          <button class="btn btn-xs btn-ghost" data-review-filter="all">Xem tất cả câu</button>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- ESSAY & AI PREDICTION FLASHCARD VIEW -->
+    <section id="viewEssays" class="hidden">
+      <div class="card essay-header">
+        <div>
+          <span class="pill pill-accent">Flashcard Tự Luận • Không cần mở file rời</span>
+          <h2 class="essay-heading">20 Câu Tự Luận Thầy Giao & 6 Đề Dự Đoán Cuối Kỳ (Trọng tâm AI)</h2>
+          <p class="muted small">Tự nhẩm lại ý chính trong đầu trước khi bấm <strong>Hiện đáp án</strong>, sau đó đánh dấu <strong>Đã thuộc</strong> để theo dõi tiến độ.</p>
+        </div>
+        <div class="essay-progress-box">
+          <div class="stat-num text-success" id="essayProgressText">0 / 0</div>
+          <div class="stat-label">Đã thuộc lòng</div>
+          <div class="topic-bar-bg"><div id="essayProgressBar" class="topic-bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="card essay-toolbar">
+        <div class="essay-search-row">
+          <input id="essaySearchInput" type="search" class="search-input" placeholder="Tìm từ khóa (VD: AI, RetailMart, BPMN, FIFO, 3-way match, MPS, SAP, JSON-2...)" />
+          <div class="essay-bulk-btns">
+            <button id="btnEssayShowAll" class="btn btn-xs btn-ghost">Hiện tất cả đáp án</button>
+            <button id="btnEssayHideAll" class="btn btn-xs btn-ghost">Ẩn tất cả đáp án</button>
+          </div>
+        </div>
+        <div id="essayGroupPills" class="group-pills"></div>
+      </div>
+
+      <div id="essayList" class="essay-list"></div>
+    </section>
+  </main>
+
+  <script src="data/questions.js"></script>
+  <script src="data/essays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
