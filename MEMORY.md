@@ -25,6 +25,9 @@
   - Nâng cấp ngân hàng câu hỏi (`raw/expand_questions.py`) từ 285 → **361 câu sạch, kiểm định bất biến** (xóa 2 câu vỡ hình cũ, thêm **36 câu Đề thi thật UIT 2020–2022**, **10 câu Quiz SV đã kiểm chứng**, và **35 câu Trọng tâm mới DC-31..DC-65** về AI/BPMN 3 cổng/Odoo 20/định khoản). Mảng 5 tăng từ 13 → **38 câu**.
   - Nâng cấp Web Quiz (`03_WEB_QUIZ_ON_TAP/`): bổ sung chế độ **Đề thi thật UIT (36)**, **Trọng tâm Đề cương, AI & Odoo (65)**, giải thích đáp án trực tiếp, và **Tab Flashcard 20 câu Tự luận + 6 Đề dự đoán AI** (`data/essays.js`, tìm kiếm, ẩn/hiện đáp án, đánh dấu Đã thuộc lưu `localStorage`).
   - Xuất trọn bộ **5 file PDF chuẩn khổ A4 chuyên để in ấn** tại `04_TAI_LIEU_IN_AN_PDF/` (tổng **53 trang**, bằng script [build_print_pdfs.py](raw/build_print_pdfs.py) + Chrome headless, 11 sơ đồ vector SVG chuẩn BPMN, công thức toán sạch, đã Visual QA trực tiếp từng file).
+  - Đã đẩy lên GitHub Public (`LuanLL6/erp-is336-ontap`, 30 file / 3.81 MB, đã quét `gitleaks` 0 secret & ẩn link nội bộ lớp học) và bật **GitHub Pages**:
+    - Repo: `https://github.com/LuanLL6/erp-is336-ontap`
+    - Web Quiz Online: `https://luanll6.github.io/erp-is336-ontap/`
 
 ## Bảng Theo Dõi Điểm Thi Thử (Tự cập nhật khi ôn)
 | Lần | Ngày | Chế độ | Điểm Trắc nghiệm (/7.0) | Tự luận (/3.0) | Lỗ hổng cần vá |
