@@ -5,6 +5,7 @@ raw/00_MOODLE_IS336_R12/*
 !raw/00_MOODLE_IS336_R12/MOODLE_COURSE_SUMMARY.md
 !raw/expand_questions.py
 !raw/build_print_pdfs.py
+!raw/build_one_volume_pdf.py
 
 # OS / Python / Temp
 __pycache__/

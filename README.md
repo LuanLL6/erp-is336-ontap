@@ -11,7 +11,12 @@ Trọn bộ tài liệu ôn thi cuối kỳ môn **Hoạch định nguồn lực
 
 ---
 
-## Bộ 5 File PDF Chuẩn A4 Để In Ấn (`04_TAI_LIEU_IN_AN_PDF/`)
+## Bộ Tài Liệu PDF Chuẩn A4 Để In Ấn (`04_TAI_LIEU_IN_AN_PDF/`)
+
+### ★ Khuyên dùng: Bản In Gọn 1 Cuốn Duy Nhất (60 trang = 30 tờ A4 in 2 mặt)
+- **[IS336_Cuon_OnThi_InAn_1Tap.pdf](04_TAI_LIEU_IN_AN_PDF/IS336_Cuon_OnThi_InAn_1Tap.pdf)** *(60 trang · 4.22 MB)* — Có Trang bìa, Mục lục tự động đúng số trang, 5 mảng lý thuyết + Định khoản VN + Bảng bẫy, **Cheat Sheet 1 tờ 2 mặt (tr. 21–22)**, 20 câu tự luận dạng card + Case Study BPMN SVG, Lộ trình 6 ngày & Bảng theo dõi điểm, **Đề thật 1–2 + 65 câu Trọng tâm + 6 Đề dự đoán AI** kèm **khung chấm bi đủ chỗ ghi bài & vẽ tay**.
+
+### Hoặc tải 5 file PDF tách lẻ từng phần:
 1. [01_ERP_IS336_Ly_Thuyet_5_Mang_Dinh_Khoan_Va_Lo_Trinh.pdf](04_TAI_LIEU_IN_AN_PDF/01_ERP_IS336_Ly_Thuyet_5_Mang_Dinh_Khoan_Va_Lo_Trinh.pdf) *(21 trang — Lộ trình 6 ngày, 5 Mảng lý thuyết, 7 sơ đồ SVG, Định khoản & COGS)*
 2. [02_ERP_IS336_Giai_Chi_Tiet_20_Cau_Tu_Luan_Thay_Giao.pdf](04_TAI_LIEU_IN_AN_PDF/02_ERP_IS336_Giai_Chi_Tiet_20_Cau_Tu_Luan_Thay_Giao.pdf) *(8 trang — Lời giải 20 câu tự luận trọng tâm của thầy)*
 3. [03_ERP_IS336_Du_Doan_De_Cuoi_Ky_AI_CaseStudy_Va_BPMN.pdf](04_TAI_LIEU_IN_AN_PDF/03_ERP_IS336_Du_Doan_De_Cuoi_Ky_AI_CaseStudy_Va_BPMN.pdf) *(9 trang — 6 Đề dự đoán cuối kỳ trọng tâm AI & RetailMart + 4 sơ đồ BPMN SVG)*

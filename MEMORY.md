@@ -28,6 +28,7 @@
   - Đã đẩy lên GitHub Public (`LuanLL6/erp-is336-ontap`, 30 file / 3.81 MB, đã quét `gitleaks` 0 secret & ẩn link nội bộ lớp học) và bật **GitHub Pages**:
     - Repo: `https://github.com/LuanLL6/erp-is336-ontap`
     - Web Quiz Online: `https://luanll6.github.io/erp-is336-ontap/`
+  - Thiết kế & xuất bản in gộp **1 cuốn duy nhất** [IS336_Cuon_OnThi_InAn_1Tap.pdf](04_TAI_LIEU_IN_AN_PDF/IS336_Cuon_OnThi_InAn_1Tap.pdf) (**60 trang = 30 tờ A4 in 2 mặt**, **4.22 MB**) theo đúng phong cách `PH002_Cuon_OnThi_InAn_1Tap.pdf` (script [build_one_volume_pdf.py](raw/build_one_volume_pdf.py)): Trang bìa sidebar navy, Mục lục 2-pass khớp 21/21 số trang, Cheat Sheet 2 mặt (tr. 21–22), 20 câu tự luận dạng card, 4 sơ đồ BPMN SVG, Đề thật + 65 câu Trọng tâm + 6 Đề dự đoán AI kèm khung chấm bi ghi bài & bảng đáp án navy. Đã Visual QA toàn bộ các trang trọng điểm và đẩy lên GitHub.
 
 ## Bảng Theo Dõi Điểm Thi Thử (Tự cập nhật khi ôn)
 | Lần | Ngày | Chế độ | Điểm Trắc nghiệm (/7.0) | Tự luận (/3.0) | Lỗ hổng cần vá |
